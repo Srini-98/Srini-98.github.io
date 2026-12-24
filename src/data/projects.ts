@@ -52,10 +52,9 @@ export const projects: ProjectItem[] = [
       'Trained a multi-step email-retrieval agent using the Verifiers library and Reinforcement Learning with Verifiable Rewards (RLVR), optimizing search and tool-use behavior via programmatic rewards.',
     tags: ['RLVR', 'Verifiers', 'Tool-Use Agents'],
     links: [
-      // Replace with your direct write-up URL when ready
       {
-        label: 'GitHub Profile',
-        href: 'https://github.com/Srini-98',
+        label: 'Write-up',
+        href: 'https://srini98.substack.com/p/training-an-email-retrieval-agent',
       },
     ],
   },
@@ -78,7 +77,12 @@ export const projects: ProjectItem[] = [
       'Pretrained a multilingual encoder from scratch across 11 Southeast Asian languages with AI Singapore using distributed training across 20 GPUs, covering data preprocessing, language sampling, and downstream benchmarks.',
     metric: '11 SEA languages · 20-GPU distributed pretraining',
     tags: ['Pretraining', 'Distributed ML', 'Multilingual'],
-    links: [],
+    links: [
+      {
+        label: 'Write-up',
+        href: 'https://100xcoder.wordpress.com/2024/05/08/training-a-multilingual-encoder-from-scratch-on-south-east-asian-languages/',
+      },
+    ],
   },
 ];
 

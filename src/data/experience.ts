@@ -86,6 +86,9 @@ export const experience: ExperienceItem[] = [
         bullets: [
           {
             text: 'Led the development of SEA-XLMR with AI Singapore, pretraining a multilingual encoder from scratch across 11 Southeast Asian languages using distributed training on 20 GPUs (data preprocessing, language sampling, checkpointing, and downstream evaluation).',
+            linkLabel: 'Project details',
+            linkHref:
+              'https://100xcoder.wordpress.com/2024/05/08/training-a-multilingual-encoder-from-scratch-on-south-east-asian-languages/',
           },
         ],
       },
