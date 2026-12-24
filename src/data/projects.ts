@@ -63,18 +63,6 @@ export const projects: ProjectItem[] = [
     tags: ['Pretraining', 'Distributed ML', 'Multilingual'],
     links: [],
   },
-  {
-    title: 'Two-Stage Text-to-SQL for EHRSQL',
-    description:
-      'Schema-aware two-stage Text-to-SQL system for electronic health record databases, surpassing the prior published execution accuracy baseline on EHRSQL.',
-    tags: ['Text-to-SQL', 'Clinical NLP', 'LLMs'],
-    links: [
-      {
-        label: 'Code',
-        href: 'https://github.com/Srini-98/TEXT2SQL-EHRSQL',
-      },
-    ],
-  },
 ];
 
 export const talks: TalkItem[] = [

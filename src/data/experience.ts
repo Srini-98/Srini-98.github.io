@@ -87,11 +87,6 @@ export const experience: ExperienceItem[] = [
           {
             text: 'Led the development of SEA-XLMR with AI Singapore, pretraining a multilingual encoder from scratch across 11 Southeast Asian languages using distributed training on 20 GPUs (data preprocessing, language sampling, checkpointing, and downstream evaluation).',
           },
-          {
-            text: 'Developed a two-stage Text-to-SQL system for the EHRSQL benchmark, constructing database schema context and improving execution accuracy beyond the prior published baseline.',
-            linkLabel: 'GitHub',
-            linkHref: 'https://github.com/Srini-98/TEXT2SQL-EHRSQL',
-          },
         ],
       },
     ],
