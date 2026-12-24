@@ -163,7 +163,9 @@ main {
 
 .section-eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
   text-transform: uppercase;
   letter-spacing: 0.09em;
   color: var(--ink-muted);
