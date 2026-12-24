@@ -17,6 +17,23 @@ export interface TalkItem {
 
 export const projects: ProjectItem[] = [
   {
+    title: 'Memento: Teaching Language Models to Manage Their Own Context',
+    description:
+      'Implemented a two-stage training recipe (SFT + custom masked attention) on Qwen with OpenMementos so reasoning models compress reasoning blocks into dense summaries ("mementos") and flush raw tokens from the KV cache.',
+    metric: '2-stage SFT & masked attention · KV-cache compression',
+    tags: ['Context Management', 'KV Cache', 'Attention Masking', 'Qwen'],
+    links: [
+      {
+        label: 'Write-up',
+        href: 'https://srini98.substack.com/p/memento-teaching-language-models',
+      },
+      {
+        label: 'Code',
+        href: 'https://github.com/Srini-98/memento',
+      },
+    ],
+  },
+  {
     title: 'Function Calling with Mistral-7B',
     description:
       'Fine-tuned Mistral-7B for structured function calling in chat format using QLoRA and Fully Sharded Data Parallel (FSDP) training.',
@@ -72,8 +89,7 @@ export const talks: TalkItem[] = [
     venue: 'Google Developer Space, Singapore',
     description:
       'Shared practical engineering and data-curation lessons from pretraining SEA-XLMR across 11 Southeast Asian languages on multi-GPU infrastructure.',
-    // Optional: add your slides or YouTube recording URL below
-    // linkLabel: 'Slides / Recording',
-    // linkHref: 'https://...',
+    linkLabel: 'Talk Link',
+    linkHref: 'https://lnkd.in/p/g8Mb9Edq',
   },
 ];
