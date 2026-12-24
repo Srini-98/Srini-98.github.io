@@ -1,0 +1,133 @@
+---
+import { experience } from '../data/experience';
+---
+
+<section id="experience" class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Career</div>
+      <h2>Experience</h2>
+    </div>
+  </div>
+
+  <div class="exp-list">
+    {
+      experience.map((item) => (
+        <article class="exp-entry">
+          <div class="exp-top">
+            <div>
+              <h3 class="exp-org">{item.organization}</h3>
+              {item.location && <span class="exp-loc">{item.location}</span>}
+            </div>
+            <span class="exp-period">{item.period}</span>
+          </div>
+
+          <div class="exp-roles">
+            {item.roles.map((role) => (
+              <div class="exp-role-block">
+                <div class="exp-role-title">{role.title}</div>
+                <ul class="exp-bullets">
+                  {role.bullets.map((bullet) => (
+                    <li>
+                      <span>{bullet.text}</span>
+                      {bullet.linkHref && bullet.linkLabel && (
+                        <>
+                          {' '}
+                          <a
+                            href={bullet.linkHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-link"
+                          >
+                            {bullet.linkLabel} ↗
+                          </a>
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .exp-entry {
+    padding-left: 18px;
+    border-left: 2px solid var(--border);
+  }
+
+  .exp-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 10px;
+  }
+
+  .exp-org {
+    display: inline;
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .exp-loc {
+    margin-left: 8px;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .exp-period {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .exp-roles {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .exp-role-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.02rem;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .exp-bullets {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--ink-secondary);
+    font-size: 0.94rem;
+  }
+
+  .exp-bullets li {
+    margin-bottom: 7px;
+  }
+
+  .exp-bullets li:last-child {
+    margin-bottom: 0;
+  }
+
+  .inline-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+</style>

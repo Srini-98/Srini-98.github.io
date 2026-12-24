@@ -1,0 +1,293 @@
+---
+import { publications } from '../data/publications';
+import { profile } from '../data/profile';
+---
+
+<section id="research" class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Selected Research</div>
+      <h2>Publications</h2>
+    </div>
+    <a
+      href={profile.scholar}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="section-link"
+    >
+      Google Scholar ↗
+    </a>
+  </div>
+
+  <ol class="pub-list">
+    {
+      publications.map((pub) => (
+        <li class="pub-item">
+          <div class="pub-meta">
+            <span class:list={['badge', { 'badge-accent': pub.highlight }]}>{pub.venue}</span>
+            <span class="pub-year">{pub.year}</span>
+          </div>
+
+          <h3 class="pub-title">
+            {pub.arxivUrl || pub.paperUrl ? (
+              <a
+                href={pub.paperUrl ?? pub.arxivUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {pub.title}
+              </a>
+            ) : (
+              pub.title
+            )}
+          </h3>
+
+          <p class="pub-authors">
+            {pub.authors.map((author, index) => (
+              <>
+                {author === profile.name ? (
+                  <strong class="author-self">{author}</strong>
+                ) : (
+                  <span>{author}</span>
+                )}
+                {index < pub.authors.length - 1 && ', '}
+              </>
+            ))}
+          </p>
+
+          <p class="pub-summary">{pub.summary}</p>
+
+          <div class="pub-actions">
+            {pub.paperUrl && (
+              <a
+                href={pub.paperUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pub-action-link"
+              >
+                {pub.paperLabel ?? 'Paper'} ↗
+              </a>
+            )}
+            {pub.arxivUrl && (
+              <a
+                href={pub.arxivUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pub-action-link"
+              >
+                arXiv ↗
+              </a>
+            )}
+            {pub.codeUrl && (
+              <a
+                href={pub.codeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pub-action-link"
+              >
+                Code ↗
+              </a>
+            )}
+            <button
+              type="button"
+              class="pub-action-btn bib-toggle"
+              data-target={`bib-${pub.id}`}
+              aria-expanded="false"
+            >
+              BibTeX
+            </button>
+          </div>
+
+          <div id={`bib-${pub.id}`} class="bib-panel" hidden>
+            <div class="bib-toolbar">
+              <span class="bib-label">BibTeX citation</span>
+              <button type="button" class="bib-copy" data-bib={pub.bibtex}>
+                Copy
+              </button>
+            </div>
+            <pre class="bib-code"><code>{pub.bibtex}</code></pre>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('.bib-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        const panel = targetId ? document.getElementById(targetId) : null;
+        if (!panel) return;
+        const isHidden = panel.hasAttribute('hidden');
+        if (isHidden) {
+          panel.removeAttribute('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+        } else {
+          panel.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    document.querySelectorAll('.bib-copy').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const bib = btn.getAttribute('data-bib') || '';
+        try {
+          await navigator.clipboard.writeText(bib);
+          const original = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => {
+            btn.textContent = original || 'Copy';
+          }, 1600);
+        } catch {
+          btn.textContent = 'Select manually';
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .pub-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .pub-item {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pub-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .pub-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .pub-year {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .pub-title {
+    font-size: 1.03rem;
+    font-weight: 600;
+    line-height: 1.42;
+    margin-bottom: 6px;
+  }
+
+  .pub-title a {
+    color: var(--ink);
+  }
+
+  .pub-title a:hover {
+    color: var(--accent);
+  }
+
+  .pub-authors {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .author-self {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-border);
+    text-underline-offset: 3px;
+  }
+
+  .pub-summary {
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+    margin-bottom: 12px;
+  }
+
+  .pub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pub-action-link,
+  .pub-action-btn {
+    font-family: var(--font-mono);
+    font-size: 0.77rem;
+    color: var(--accent);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .pub-action-link:hover,
+  .pub-action-btn:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .bib-panel {
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    overflow: hidden;
+  }
+
+  .bib-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bib-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .bib-copy {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 2px 8px;
+    cursor: pointer;
+  }
+
+  .bib-copy:hover {
+    border-color: var(--accent);
+  }
+
+  .bib-code {
+    margin: 0;
+    padding: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+    overflow-x: auto;
+  }
+</style>

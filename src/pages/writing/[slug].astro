@@ -1,0 +1,125 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { profile } from '../../data/profile';
+import { withBase } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+---
+
+<BaseLayout title={`${post.data.title} — ${profile.name}`} description={post.data.description}>
+  <article class="article">
+    <header class="article-header">
+      <a href={withBase('/writing')} class="back-link">← All writing</a>
+
+      <div class="article-meta">
+        <time datetime={post.data.pubDate.toISOString()}>
+          {formatDate(post.data.pubDate)}
+        </time>
+        {post.data.readingTime && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>{post.data.readingTime}</span>
+          </>
+        )}
+      </div>
+
+      <h1>{post.data.title}</h1>
+      <p class="article-desc">{post.data.description}</p>
+
+      {post.data.tags.length > 0 && (
+        <div class="article-tags">
+          {post.data.tags.map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="article-footer">
+      <a href={withBase('/writing')} class="back-link">← Back to all writing</a>
+      <a href={withBase('/')} class="back-link">Home</a>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-header {
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+
+  .back-link {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-bottom: 18px;
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .article-header h1 {
+    font-size: clamp(1.85rem, 4vw, 2.35rem);
+    margin-bottom: 12px;
+  }
+
+  .article-desc {
+    font-size: 1.02rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .article-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .article-footer .back-link {
+    margin-bottom: 0;
+  }
+</style>

@@ -1,0 +1,148 @@
+---
+import { skillGroups, education } from '../data/profile';
+---
+
+<section id="skills" class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Background</div>
+      <h2>Skills & Education</h2>
+    </div>
+  </div>
+
+  <div class="skills-grid">
+    {
+      skillGroups.map((group) => (
+        <div class="skill-group">
+          <div class="skill-category">{group.category}</div>
+          <div class="skill-items">{group.items.join(' · ')}</div>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="edu-block">
+    <h3 class="subsection-heading">Education</h3>
+    <ul class="edu-list">
+      {
+        education.map((edu) => (
+          <li class="edu-item">
+            <div class="edu-main">
+              <div class="edu-degree">{edu.degree}</div>
+              <div class="edu-inst">{edu.institution}</div>
+              {edu.detail && <div class="edu-detail">{edu.detail}</div>}
+            </div>
+            <div class="edu-period">{edu.period}</div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 28px;
+  }
+
+  .skill-group {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-category {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+
+  .skill-items {
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+
+  .edu-block {
+    margin-top: 34px;
+  }
+
+  .subsection-heading {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
+  }
+
+  .edu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .edu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .edu-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .edu-degree {
+    font-weight: 600;
+    font-size: 0.97rem;
+    color: var(--ink);
+  }
+
+  .edu-inst {
+    font-size: 0.91rem;
+    color: var(--ink-secondary);
+  }
+
+  .edu-detail {
+    margin-top: 3px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+  }
+
+  .edu-period {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 860px) {
+    .skills-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .edu-item {
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+</style>

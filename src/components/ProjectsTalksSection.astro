@@ -1,0 +1,207 @@
+---
+import { projects, talks } from '../data/projects';
+import { profile } from '../data/profile';
+---
+
+<section id="projects" class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Open Source & Systems</div>
+      <h2>Projects & Talks</h2>
+    </div>
+    <a
+      href={profile.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="section-link"
+    >
+      All repositories ↗
+    </a>
+  </div>
+
+  <div class="projects-grid">
+    {
+      projects.map((project) => (
+        <article class="project-card">
+          <div class="project-head">
+            <h3 class="project-title">{project.title}</h3>
+            {project.links.length > 0 && (
+              <div class="project-links">
+                {project.links.map((link) => (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    {link.label} ↗
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <p class="project-desc">{project.description}</p>
+
+          {project.metric && <div class="project-metric">{project.metric}</div>}
+
+          <div class="project-tags">
+            {project.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="talks-block">
+    <h3 class="subsection-heading">Selected Talks</h3>
+    <div class="talks-list">
+      {
+        talks.map((talk) => (
+          <article class="talk-item">
+            <div class="talk-meta">
+              <span class="badge badge-accent">{talk.event}</span>
+              <span class="talk-venue">{talk.venue}</span>
+            </div>
+            <h4 class="talk-title">{talk.title}</h4>
+            <p class="talk-desc">{talk.description}</p>
+            {talk.linkHref && talk.linkLabel && (
+              <a
+                href={talk.linkHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                {talk.linkLabel} ↗
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s ease;
+  }
+
+  .project-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .project-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .project-title {
+    font-size: 0.98rem;
+    line-height: 1.38;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .project-link {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: var(--ink-secondary);
+    margin-bottom: 12px;
+    flex: 1;
+  }
+
+  .project-metric {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .talks-block {
+    margin-top: 32px;
+    padding-top: 26px;
+    border-top: 1px dashed var(--border-strong);
+  }
+
+  .subsection-heading {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+  }
+
+  .talk-item {
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-subtle);
+  }
+
+  .talk-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .talk-venue {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  .talk-title {
+    font-size: 0.99rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .talk-desc {
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    margin-bottom: 6px;
+  }
+
+  @media (max-width: 680px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
