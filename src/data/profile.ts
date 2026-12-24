@@ -18,7 +18,7 @@ export const profile = {
   tagline:
     'Working at the intersection of language model research and systems engineering — pretraining, post-training (SFT, RLHF, RLVR), and privacy-preserving AI under real-world constraints.',
   aboutParagraphs: [
-    'I am a Machine Learning Engineer with 4 years of experience specializing in language models, bridging frontier research and production systems engineering. Currently a Research Engineer at Imperial Research and Innovation in Singapore, my work spans differentially private synthetic data generation, reinforcement learning for multi-turn tool-use agents (GRPO / RLVR), and high-throughput LLM inference pipelines.',
+    'I am a Machine Learning Engineer with 5 years of work and research experience specializing in language models. I am currently working as a Research Engineer at Imperial Research and Innovation in Singapore, where my work spans differentially private synthetic data generation, reinforcement learning for multi-turn tool-use agents (GRPO / RLVR), and high-throughput LLM inference pipelines. My experience includes LLM post-training, designing RL environments to teach models to solve diverse tasks, and reward design.',
   ],
   researchInterests: [
     'LLM Pretraining & Post-Training (SFT, RLHF, GRPO / RLVR)',
