@@ -19,7 +19,6 @@ export const profile = {
     'Working at the intersection of language model research and systems engineering — pretraining, post-training (SFT, RLHF, RLVR), and privacy-preserving AI under real-world constraints.',
   aboutParagraphs: [
     'I am a Machine Learning Engineer with 4 years of experience specializing in language models, bridging frontier research and production systems engineering. Currently a Research Engineer at Imperial Research and Innovation in Singapore, my work spans differentially private synthetic data generation, reinforcement learning for multi-turn tool-use agents (GRPO / RLVR), and high-throughput LLM inference pipelines.',
-    'Previously, I worked on RL for formal theorem proving in Coq at BlueravenAI, led privacy-preserving synthetic tabular data and multilingual PII extraction systems with NUS AIDF × Betterdata (including on-premises, air-gapped APAC deployments and a U.S. DHS contract), and led 20-GPU multilingual pretraining for SEA-XLMR across 11 Southeast Asian languages with AI Singapore.',
   ],
   researchInterests: [
     'LLM Pretraining & Post-Training (SFT, RLHF, GRPO / RLVR)',
