@@ -5,7 +5,6 @@ import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
   site: 'https://srini-98.github.io',
-  base: '/github_io',
   output: 'static',
   integrations: [sitemap()],
   markdown: {
