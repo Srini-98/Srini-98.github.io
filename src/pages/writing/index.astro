@@ -1,74 +1,49 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { profile } from '../../data/profile';
+import { profile, writingOutlets } from '../../data/profile';
 import { withBase } from '../../utils/url';
-
-const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
-
-const formatDate = (date: Date) =>
-  date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
 ---
 
 <BaseLayout
   title={`Writing — ${profile.name}`}
-  description="Technical notes, research write-ups, and engineering lessons on LLM post-training, agents, and privacy-preserving ML."
+  description="Technical notes, research write-ups, and engineering lessons on LLM post-training, agents, and multilingual pretraining."
 >
   <section class="writing-header">
     <a href={withBase('/')} class="back-link">← Home</a>
     <h1>Writing</h1>
     <p class="writing-intro">
-      Research notes, project write-ups, and systems lessons on language models, RLVR, multi-turn agents, and differential privacy.
+      Research notes, project write-ups, and systems lessons on language models, RLVR, multi-turn agents, and multilingual pretraining.
     </p>
   </section>
 
-  {
-    posts.length > 0 ? (
-      <ul class="archive-list">
-        {posts.map((post) => (
-          <li class="archive-item">
-            <a href={withBase(`/writing/${post.id}`)} class="archive-link">
-              <div class="archive-meta">
-                <time datetime={post.data.pubDate.toISOString()}>
-                  {formatDate(post.data.pubDate)}
-                </time>
-                {post.data.readingTime && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span>{post.data.readingTime}</span>
-                  </>
-                )}
-              </div>
-              <h2 class="archive-title">{post.data.title}</h2>
-              <p class="archive-desc">{post.data.description}</p>
-              {post.data.tags.length > 0 && (
-                <div class="archive-tags">
-                  {post.data.tags.map((tag) => (
-                    <span class="tag">{tag}</span>
-                  ))}
-                </div>
-              )}
-            </a>
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <p class="empty-note">No published posts yet. Add Markdown files under <code>src/content/writing/</code>.</p>
-    )
-  }
+  <div class="outlets-list">
+    {
+      writingOutlets.map((outlet) => (
+        <a
+          href={outlet.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="outlet-card"
+        >
+          <div class="outlet-head">
+            <div>
+              <h2 class="outlet-title">{outlet.name}</h2>
+              <div class="outlet-handle">{outlet.handle}</div>
+            </div>
+            <span class="outlet-cta">{outlet.cta} ↗</span>
+          </div>
+          <p class="outlet-desc">{outlet.description}</p>
+        </a>
+      ))
+    }
+  </div>
 </BaseLayout>
 
 <style>
   .writing-header {
     padding-bottom: 28px;
     border-bottom: 1px solid var(--border);
-    margin-bottom: 12px;
+    margin-bottom: 28px;
   }
 
   .back-link {
@@ -93,62 +68,72 @@ const formatDate = (date: Date) =>
     max-width: 75ch;
   }
 
-  .archive-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .outlets-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
   }
 
-  .archive-item {
-    border-bottom: 1px solid var(--border);
-  }
-
-  .archive-item:last-child {
-    border-bottom: none;
-  }
-
-  .archive-link {
-    display: block;
-    padding: 24px 0;
-    text-decoration: none !important;
-  }
-
-  .archive-meta {
+  .outlet-card {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 0.77rem;
-    color: var(--ink-muted);
-    margin-bottom: 8px;
+    flex-direction: column;
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none !important;
+    transition: border-color 0.15s ease;
   }
 
-  .archive-title {
-    font-family: var(--font-serif);
-    font-size: 1.38rem;
-    color: var(--ink);
-    margin-bottom: 8px;
-    transition: color 0.15s ease;
+  .outlet-card:hover {
+    border-color: var(--accent);
   }
 
-  .archive-link:hover .archive-title {
-    color: var(--accent);
-  }
-
-  .archive-desc {
-    font-size: 0.93rem;
-    color: var(--ink-secondary);
+  .outlet-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
     margin-bottom: 12px;
   }
 
-  .archive-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+  .outlet-title {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--ink);
+    margin-bottom: 3px;
+    transition: color 0.15s ease;
   }
 
-  .empty-note {
-    padding: 24px 0;
+  .outlet-card:hover .outlet-title {
+    color: var(--accent);
+  }
+
+  .outlet-handle {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
     color: var(--ink-muted);
+  }
+
+  .outlet-cta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+
+  .outlet-desc {
+    font-size: 0.93rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    margin: 0;
+  }
+
+  @media (max-width: 680px) {
+    .outlets-list {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

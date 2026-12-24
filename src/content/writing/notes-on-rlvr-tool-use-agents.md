@@ -4,7 +4,7 @@ description: 'Starter research note template — demonstrating Markdown, LaTeX m
 pubDate: 2026-12-24
 tags: ['RLVR', 'GRPO', 'Tool-Use Agents', 'Template']
 readingTime: '3 min read'
-draft: false
+draft: true
 ---
 
 > **Starter post note:** Replace or edit this file in `src/content/writing/notes-on-rlvr-tool-use-agents.md` whenever you are ready to publish your first full essay (for example, your Verifiers email-retrieval write-up or notes on DP synthetic text evaluation).

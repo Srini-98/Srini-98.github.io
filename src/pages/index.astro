@@ -1,24 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PublicationsSection from '../components/PublicationsSection.astro';
 import ExperienceSection from '../components/ExperienceSection.astro';
 import ProjectsTalksSection from '../components/ProjectsTalksSection.astro';
 import SkillsEducationSection from '../components/SkillsEducationSection.astro';
-import { profile } from '../data/profile';
+import { profile, writingOutlets } from '../data/profile';
 import { withBase } from '../utils/url';
-
-const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
-const recentPosts = posts.slice(0, 3);
-
-const formatDate = (date: Date) =>
-  date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
 ---
 
 <BaseLayout>
@@ -82,37 +69,35 @@ const formatDate = (date: Date) =>
   <!-- Open Source Projects & Talks -->
   <ProjectsTalksSection />
 
-  <!-- Recent Writing -->
+  <!-- Writing -->
   <section id="writing" class="section">
     <div class="section-header">
       <div>
         <div class="section-eyebrow">Notes & Write-ups</div>
         <h2>Writing</h2>
       </div>
-      <a href={withBase('/writing')} class="section-link">All posts →</a>
+      <a href={withBase('/writing')} class="section-link">Writing page →</a>
     </div>
 
-    {
-      recentPosts.length > 0 ? (
-        <ul class="post-list">
-          {recentPosts.map((post) => (
-            <li class="post-row">
-              <a href={withBase(`/writing/${post.id}`)} class="post-row-link">
-                <div class="post-row-main">
-                  <span class="post-row-title">{post.data.title}</span>
-                  <span class="post-row-desc">{post.data.description}</span>
-                </div>
-                <time class="post-row-date" datetime={post.data.pubDate.toISOString()}>
-                  {formatDate(post.data.pubDate)}
-                </time>
-              </a>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p class="empty-note">Technical notes and research write-ups coming soon.</p>
-      )
-    }
+    <div class="outlets-grid">
+      {
+        writingOutlets.map((outlet) => (
+          <a
+            href={outlet.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="outlet-card"
+          >
+            <div class="outlet-head">
+              <span class="outlet-name">{outlet.name}</span>
+              <span class="outlet-cta">{outlet.cta} ↗</span>
+            </div>
+            <div class="outlet-handle">{outlet.handle}</div>
+            <p class="outlet-desc">{outlet.description}</p>
+          </a>
+        ))
+      }
+    </div>
   </section>
 
   <!-- Technical Skills & Education -->
@@ -178,74 +163,71 @@ const formatDate = (date: Date) =>
     gap: 10px;
   }
 
-  .post-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .outlets-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .outlet-card {
     display: flex;
     flex-direction: column;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none !important;
+    transition: border-color 0.15s ease;
   }
 
-  .post-row {
-    border-bottom: 1px solid var(--border);
+  .outlet-card:hover {
+    border-color: var(--accent);
   }
 
-  .post-row:last-child {
-    border-bottom: none;
-  }
-
-  .post-row-link {
+  .outlet-head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 20px;
-    padding: 14px 0;
-    text-decoration: none !important;
+    gap: 12px;
+    margin-bottom: 4px;
   }
 
-  .post-row-main {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .post-row-title {
+  .outlet-name {
     font-weight: 600;
-    font-size: 0.98rem;
+    font-size: 1rem;
     color: var(--ink);
-    transition: color 0.15s ease;
   }
 
-  .post-row-link:hover .post-row-title {
+  .outlet-card:hover .outlet-name {
     color: var(--accent);
   }
 
-  .post-row-desc {
-    font-size: 0.89rem;
-    color: var(--ink-muted);
-    line-height: 1.5;
-  }
-
-  .post-row-date {
+  .outlet-cta {
     font-family: var(--font-mono);
-    font-size: 0.77rem;
-    color: var(--ink-muted);
+    font-size: 0.76rem;
+    color: var(--accent);
     white-space: nowrap;
   }
 
-  .empty-note {
-    font-size: 0.93rem;
+  .outlet-handle {
+    font-family: var(--font-mono);
+    font-size: 0.77rem;
     color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+
+  .outlet-desc {
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: var(--ink-secondary);
+    margin: 0;
   }
 
   @media (max-width: 640px) {
-    .interests-list {
+    .interests-list,
+    .outlets-grid {
       grid-template-columns: 1fr;
-    }
-
-    .post-row-link {
-      flex-direction: column;
-      gap: 6px;
     }
   }
 </style>

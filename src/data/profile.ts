@@ -101,3 +101,30 @@ export const education: EducationItem[] = [
     detail: 'Awarded 100% scholarship across all 8 semesters',
   },
 ];
+
+export interface WritingOutlet {
+  name: string;
+  handle: string;
+  description: string;
+  href: string;
+  cta: string;
+}
+
+export const writingOutlets: WritingOutlet[] = [
+  {
+    name: 'Substack',
+    handle: 'srini98.substack.com',
+    description:
+      'Deep dives and project write-ups on LLM post-training, RLVR, multi-turn agents, and context management.',
+    href: 'https://srini98.substack.com',
+    cta: 'Read on Substack',
+  },
+  {
+    name: 'WordPress',
+    handle: '100xcoder.wordpress.com',
+    description:
+      'Technical notes and tutorials on multilingual LLM pretraining, distributed training, and ML engineering.',
+    href: 'https://100xcoder.wordpress.com',
+    cta: 'Read on WordPress',
+  },
+];
